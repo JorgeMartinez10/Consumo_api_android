@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: carlitos-backend
+  namespace: carlitos-dev
+spec:
+  type: ClusterIP
+  selector:
+    app: carlitos-backend
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http

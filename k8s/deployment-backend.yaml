@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carlitos-backend
+  namespace: carlitos-dev
+  labels:
+    app: carlitos-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: carlitos-backend
+  template:
+    metadata:
+      labels:
+        app: carlitos-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/jorgemartinez10/carlitos-backend:latest
+
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
